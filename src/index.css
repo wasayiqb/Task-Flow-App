@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(99, 102, 241, 0.18), transparent 50%),
+    radial-gradient(ellipse at 90% 100%, rgba(34, 211, 238, 0.1), transparent 45%),
+    #070a12;
+  color: #e5e9f2;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.task-enter { animation: slide-in 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.fade-in { animation: fade-in 0.3s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .task-enter, .fade-in { animation: none; }
+}
